@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="ZENYA SPEEDTEST — ทดสอบความเร็วอินเทอร์เน็ต Download, Upload, Ping และ Jitter">
+  <title>ZENYA SPEEDTEST — Internet Performance</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ZENYA SPEEDTEST home">
+      <span class="brand-mark">Z</span><span class="brand-name">ZENYA<span> SPEEDTEST</span><small>INTERNET PERFORMANCE LAB</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="live-dot"></span><span class="live-label">SYSTEM ONLINE</span>
+      <button class="icon-btn" id="themeBtn" title="Toggle glow" aria-label="Toggle glow">✦</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span></span> NETWORK DIAGNOSTICS / 01</div>
+      <h1>Test your <em>connection.</em></h1>
+      <p>วัดประสิทธิภาพอินเทอร์เน็ตของคุณ ด้วยเซิร์ฟเวอร์ทดสอบสาธารณะ</p>
+    </section>
+
+    <section class="test-layout">
+      <div class="main-panel glass">
+        <div class="panel-head">
+          <div><span class="overline">REAL-TIME SPEED TEST</span><h2>Connection overview</h2></div>
+          <div class="status-pill" id="statusPill"><i></i><span id="statusText">READY TO TEST</span></div>
+        </div>
+
+        <div class="gauge-wrap">
+          <div class="gauge-ring" id="gaugeRing">
+            <div class="gauge-inner">
+              <div class="gauge-label" id="gaugeLabel">DOWNLOAD</div>
+              <div class="gauge-value" id="gaugeValue">0.00</div>
+              <div class="gauge-unit">Mbps</div>
+              <div class="gauge-phase" id="gaugePhase">พร้อมเริ่มทดสอบ</div>
+            </div>
+          </div>
+          <div class="gauge-orbit orbit-one"></div><div class="gauge-orbit orbit-two"></div>
+        </div>
+
+        <div class="metrics">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon down">↓</span><span>DOWNLOAD</span></div><strong id="downloadValue">—</strong><small>Mbps</small><div class="metric-line"><i id="downloadBar"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon up">↑</span><span>UPLOAD</span></div><strong id="uploadValue">—</strong><small>Mbps</small><div class="metric-line"><i id="uploadBar"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon ping">⌁</span><span>PING</span></div><strong id="pingValue">—</strong><small>ms</small><div class="metric-line"><i id="pingBar"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon jitter">≈</span><span>JITTER</span></div><strong id="jitterValue">—</strong><small>ms</small><div class="metric-line"><i id="jitterBar"></i></div></article>
+        </div>
+
+        <button class="start-btn" id="startBtn"><span class="btn-shine"></span><span id="startBtnText">START SPEED TEST</span><b>↗</b></button>
+        <div class="test-note" id="testNote">การทดสอบใช้ปริมาณอินเทอร์เน็ตจริงผ่านเซิร์ฟเวอร์ภายนอก</div>
+      </div>
+
+      <aside class="side-column">
+        <section class="info-card glass">
+          <div class="card-heading"><span class="mini-icon">⌖</span><div><span class="overline">TEST LOCATION</span><h3>Server selection</h3></div></div>
+          <label class="field-label" for="serverSelect">PUBLIC TEST SERVER</label>
+          <select id="serverSelect"><option value="auto">Auto — lowest latency</option></select>
+          <div class="server-detail"><span class="server-pulse"></span><span id="serverName">Auto select when testing</span></div>
+          <div class="divider"></div>
+          <div class="detail-row"><span>Connection</span><strong id="connectionType">Detecting…</strong></div>
+          <div class="detail-row"><span>Effective type</span><strong id="effectiveType">—</strong></div>
+          <div class="detail-row"><span>Downlink estimate</span><strong id="downlinkEstimate">—</strong></div>
+        </section>
+
+        <section class="info-card glass chart-card">
+          <div class="card-heading"><span class="mini-icon">⌁</span><div><span class="overline">LIVE TELEMETRY</span><h3>Speed activity</h3></div></div>
+          <div class="chart-meta"><span id="chartPhase">Waiting for test</span><strong id="chartCurrent">0 Mbps</strong></div>
+          <canvas id="speedChart" height="116" aria-label="Live speed chart"></canvas>
+          <div class="chart-axis"><span>START</span><span>LIVE</span></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <article class="bottom-card glass">
+        <div class="bottom-head"><div><span class="overline">LATEST SESSION</span><h3>Test summary</h3></div><span class="session-tag" id="sessionTag">NO DATA</span></div>
+        <div class="summary-grid">
+          <div><small>DOWNLOAD</small><b id="summaryDown">—</b></div>
+          <div><small>UPLOAD</small><b id="summaryUp">—</b></div>
+          <div><small>LATENCY</small><b id="summaryPing">—</b></div>
+        </div>
+        <div class="summary-actions"><button class="small-btn" id="shareBtn" disabled>↗ Share result</button><button class="small-btn ghost" id="copyBtn" disabled>▣ Copy</button></div>
+      </article>
+      <article class="bottom-card glass history-card">
+        <div class="bottom-head"><div><span class="overline">LOCAL STORAGE</span><h3>Test history</h3></div><button class="text-btn" id="clearHistoryBtn">CLEAR ALL</button></div>
+        <div id="historyList" class="history-list"><div class="empty-state">Your test sessions will appear here.</div></div>
+        <button class="export-btn" id="exportBtn" disabled>↓ Export history CSV</button>
+      </article>
+    </section>
+
+    <section class="notice"><span>ⓘ</span><p><b>About this test:</b> ZENYA SPEEDTEST เป็นเว็บ Static บน GitHub Pages โดยใช้ public test endpoints ของ LibreSpeed ที่เปิดให้บริการจากภายนอก ผลทดสอบขึ้นอยู่กับความพร้อมของเซิร์ฟเวอร์ ระยะทาง เครือข่าย และอุปกรณ์ ไม่ใช่การรับประกันความเร็วสูงสุดของแพ็กเกจอินเทอร์เน็ต</p></section>
+  </main>
+
+  <footer><span>© 2026 ZENYA LAB</span><span>BUILT FOR THE OPEN WEB <b>◆</b></span><a href="https://github.com/librespeed/speedtest" target="_blank" rel="noopener">POWERED BY PUBLIC LIBRESPEED TEST SERVERS ↗</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
